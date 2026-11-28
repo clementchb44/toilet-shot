@@ -7,25 +7,38 @@ export function rngFor(seed) { let a = seed >>> 0; return () => { a |= 0; a = a 
 
 // ---------- Butin ----------
 export const LOOT = {
-  watch:{emoji:'⌚', nom:'Montre', size:'s', v:[60,110]}, ring:{emoji:'💍', nom:'Bague', size:'s', v:[90,160]}, gem:{emoji:'💎', nom:'Diamant', size:'s', v:[140,240]},
-  neck:{emoji:'📿', nom:'Collier', size:'s', v:[70,120]}, phone:{emoji:'📱', nom:'Téléphone', size:'s', v:[50,90]}, cash:{emoji:'💵', nom:'Liasse', size:'s', v:[40,80]},
-  wine:{emoji:'🍷', nom:'Vin rare', size:'s', v:[80,140]}, coin:{emoji:'🪙', nom:'Pièces d’or', size:'s', v:[30,60]},
-  laptop:{emoji:'💻', nom:'Ordinateur', size:'m', v:[200,340]}, console:{emoji:'🎮', nom:'Console', size:'m', v:[150,260]}, camera:{emoji:'📷', nom:'Appareil photo', size:'m', v:[120,210]},
-  vase:{emoji:'🏺', nom:'Vase ancien', size:'m', v:[250,420]}, paint:{emoji:'🖼️', nom:'Tableau', size:'m', v:[300,500]}, guitar:{emoji:'🎸', nom:'Guitare', size:'m', v:[220,380]},
-  bag:{emoji:'💰', nom:'Sac d’argent', size:'m', v:[260,420]}, crown:{emoji:'👑', nom:'Couronne', size:'m', v:[400,650]}, trophy:{emoji:'🏆', nom:'Trophée', size:'m', v:[280,460]},
-  tv:{emoji:'📺', nom:'Télé géante', size:'l', v:[400,650]}, statue:{emoji:'🗿', nom:'Statue', size:'l', v:[600,950]}, gold:{emoji:'🥇', nom:'Lingot d’or', size:'l', v:[700,1000]},
-  mask:{emoji:'🎭', nom:'Sculpture', size:'l', v:[550,900]}, case:{emoji:'🧳', nom:'Mallette du coffre', size:'l', v:[1200,2400]},
+  watch:{emoji:'⌚', nom:'Montre', size:'s', v:[25,40]}, ring:{emoji:'💍', nom:'Bague', size:'s', v:[30,55]}, gem:{emoji:'💎', nom:'Diamant', size:'s', v:[45,80]},
+  neck:{emoji:'📿', nom:'Collier', size:'s', v:[22,40]}, phone:{emoji:'📱', nom:'Téléphone', size:'s', v:[15,30]}, cash:{emoji:'💵', nom:'Liasse', size:'s', v:[12,25]},
+  wine:{emoji:'🍷', nom:'Vin rare', size:'s', v:[25,45]}, coin:{emoji:'🪙', nom:'Pièces d’or', size:'s', v:[10,20]}, book:{emoji:'📚', nom:'Livre rare', size:'s', v:[20,45]},
+  scroll:{emoji:'📜', nom:'Parchemin', size:'s', v:[15,30]}, champ:{emoji:'🍾', nom:'Champagne', size:'s', v:[20,35]},
+  laptop:{emoji:'💻', nom:'Ordinateur', size:'m', v:[60,110]}, console:{emoji:'🎮', nom:'Console', size:'m', v:[45,85]}, camera:{emoji:'📷', nom:'Appareil photo', size:'m', v:[35,70]},
+  vase:{emoji:'🏺', nom:'Vase ancien', size:'m', v:[80,140]}, paint:{emoji:'🖼️', nom:'Tableau', size:'m', v:[100,170]}, guitar:{emoji:'🎸', nom:'Guitare', size:'m', v:[70,125]},
+  bag:{emoji:'💰', nom:'Sac d’argent', size:'m', v:[85,140]}, crown:{emoji:'👑', nom:'Couronne', size:'m', v:[130,210]}, trophy:{emoji:'🏆', nom:'Trophée', size:'m', v:[90,150]}, globe:{emoji:'🌍', nom:'Globe ancien', size:'m', v:[70,120]},
+  tv:{emoji:'📺', nom:'Télé géante', size:'l', v:[130,210]}, statue:{emoji:'🗿', nom:'Statue', size:'l', v:[200,320]}, gold:{emoji:'🥇', nom:'Lingot d’or', size:'l', v:[230,330]},
+  mask:{emoji:'🎭', nom:'Sculpture', size:'l', v:[180,300]}, case:{emoji:'🧳', nom:'Mallette du coffre', size:'l', v:[400,800]},
 };
 export const SIZE = { s:{slots:1, grab:.6, noise:45}, m:{slots:2, grab:1.2, noise:90}, l:{slots:3, grab:2.2, noise:150}, n:{slots:0, grab:.4, noise:0} };
 // ---------- Thèmes ----------
+// furn : [genre, largeur, hauteur, poids, contre-un-mur?]
 export const THEMES = [
-  {id:'salon', nom:'Appartement', floor:['#f3d9a8','#ecca90'], wall:'#6b4a9a', trim:'#a37ad8', loot:['phone','watch','laptop','console','camera','tv','paint','guitar','ring','cash'], furn:[['sofa',3,1,3],['table',2,1,2],['shelf',2,1,2],['plant',1,1,2],['desk',2,1,1],['crate',1,1,1]]},
-  {id:'bijou', nom:'Bijouterie', floor:['#f4f4fb','#e1e1f0'], wall:'#1f6f8b', trim:'#57c7e6', loot:['gem','ring','neck','watch','crown','gem','ring','coin','trophy'], furn:[['case',3,1,4],['case',2,1,2],['desk',2,1,1],['plant',1,1,1],['pillar',1,1,1]]},
-  {id:'musee', nom:'Musée', floor:['#f0e6d2','#e2d4b8'], wall:'#8a3d3d', trim:'#e08a7a', loot:['vase','paint','statue','mask','trophy','crown','vase','paint','coin'], furn:[['pillar',1,1,3],['case',2,1,3],['sofa',3,1,1],['plant',1,1,2]]},
-  {id:'banque', nom:'Banque', floor:['#d8e8d0','#c6dcbd'], wall:'#2f6b4a', trim:'#6fcf97', loot:['cash','bag','coin','gold','bag','watch','gem','cash'], furn:[['desk',3,1,3],['desk',2,1,2],['crate',1,1,2],['plant',1,1,1],['shelf',2,1,1]]},
-  {id:'villa', nom:'Villa de luxe', floor:['#ffe3ee','#f7cfe0'], wall:'#b33d6b', trim:'#ff86ad', loot:['wine','guitar','tv','paint','neck','crown','statue','laptop','watch','vase'], furn:[['piano',3,2,1],['sofa',3,1,2],['table',2,2,2],['plant',1,1,2],['shelf',2,1,2]]},
+  {id:'salon', nom:'Salon', floor:'parquet', fc:['#c98f55','#b97d44'], wall:'#6b4a9a', wallTop:'#3d2a63', trim:'#a37ad8', rug:'#b84a5a', deco:'salon', loot:['phone','watch','laptop','console','camera','tv','paint','guitar','ring','cash'],
+   furn:[['sofa',3,1,3],['armchair',1,1,2],['table',2,1,2],['tv',2,1,2,1],['shelf',2,1,2,1],['plant',1,1,2],['lamp',1,1,1]]},
+  {id:'chambre', nom:'Chambre', floor:'carpet', fc:['#b9a6e8','#ad99dd'], wall:'#4a6fb0', wallTop:'#2a3f6a', trim:'#8fb0ee', rug:'#ffd0e6', deco:'chambre', loot:['phone','watch','ring','neck','laptop','camera','cash','console','guitar'],
+   furn:[['bed',2,2,3],['wardrobe',2,1,2,1],['nightstand',1,1,3],['desk',2,1,2],['dresser',2,1,2,1],['plant',1,1,1],['lamp',1,1,2]]},
+  {id:'cuisine', nom:'Cuisine', floor:'tiles', fc:['#f4f7f7','#c8dfe0'], wall:'#2f8a8a', wallTop:'#1a5252', trim:'#7fd8d0', rug:null, deco:'cuisine', loot:['wine','champ','watch','cash','coin','camera','phone','ring'],
+   furn:[['counter',3,1,3,1],['counter',2,1,2,1],['fridge',1,1,2,1],['stove',1,1,2,1],['island',2,1,2],['table',2,2,1],['plant',1,1,1]]},
+  {id:'bureau', nom:'Bureau', floor:'carpet', fc:['#9aa3b5','#8e97aa'], wall:'#3f5a7a', wallTop:'#223348', trim:'#8fb7e8', rug:null, deco:'bureau', loot:['laptop','phone','cash','watch','camera','console','bag','coin'],
+   furn:[['desk',2,1,4],['desk',3,1,2],['cabinet',1,1,3,1],['table',3,2,1],['copier',1,1,1],['cooler',1,1,1],['plant',1,1,2]]},
+  {id:'biblio', nom:'Bibliothèque', floor:'parquet', fc:['#8a5a34','#7a4c2a'], wall:'#6b3b2a', wallTop:'#3a1f15', trim:'#d9a066', rug:'#8a2a3a', deco:'biblio', loot:['book','scroll','globe','vase','book','coin','paint','trophy'],
+   furn:[['bookcase',2,1,5],['bookcase',1,2,3],['readtable',2,1,3],['globe',1,1,1],['armchair',1,1,2],['lamp',1,1,2],['plant',1,1,1]]},
+  {id:'bijou', nom:'Bijouterie', floor:'marbleBW', fc:['#f6f6fb','#2a2a36'], wall:'#1f6f8b', wallTop:'#0f3a4a', trim:'#57c7e6', rug:null, deco:'bijou', loot:['gem','ring','neck','watch','crown','gem','ring','coin','trophy'],
+   furn:[['case',3,1,4],['case',2,1,3],['counter',3,1,2,1],['pillar',1,1,1],['plant',1,1,1]]},
+  {id:'musee', nom:'Musée', floor:'marble', fc:['#f0e6d2','#e2d4b8'], wall:'#8a3d3d', wallTop:'#4a1f1f', trim:'#e0a88a', rug:'#2a4a8a', deco:'musee', loot:['vase','paint','statue','mask','trophy','crown','scroll','coin'],
+   furn:[['pillar',1,1,3],['pedestal',1,1,4],['case',2,1,2],['bench',2,1,2],['plant',1,1,1]]},
+  {id:'banque', nom:'Banque', floor:'stone', fc:['#d9d2bd','#c9c1a8'], wall:'#2f6b4a', wallTop:'#173a28', trim:'#6fcf97', rug:'#2a6b4a', deco:'banque', loot:['cash','bag','coin','gold','bag','watch','gem','cash'],
+   furn:[['counter',3,1,3,1],['desk',3,1,2],['cabinet',1,1,2,1],['plant',1,1,2],['bench',2,1,1],['crate',1,1,1]]},
 ];
-export const FURN = { sofa:{tall:false}, table:{tall:false}, shelf:{tall:true}, plant:{tall:false}, case:{tall:false}, desk:{tall:false}, piano:{tall:false}, pillar:{tall:true}, crate:{tall:false}, safe:{tall:false} };
+export const FURN = { sofa:{}, armchair:{}, table:{}, tv:{}, shelf:{tall:true}, bookcase:{tall:true}, plant:{}, lamp:{}, bed:{}, wardrobe:{tall:true}, nightstand:{}, desk:{}, dresser:{}, counter:{}, fridge:{tall:true}, stove:{}, island:{}, cabinet:{tall:true}, copier:{}, cooler:{}, readtable:{}, globe:{}, case:{}, pillar:{tall:true}, pedestal:{}, bench:{}, crate:{}, piano:{}, safe:{} };
 
 // ---------- Utilitaires de grille ----------
 export const tileAt = (room, x, y) => { const tx = Math.floor(x/TILE), ty = Math.floor(y/TILE); return tx < 0 || ty < 0 || tx >= GW || ty >= GH ? T.WALL : room.tiles[ty][tx]; };
@@ -48,9 +61,9 @@ const angDiff = (a, b) => { let d = a - b; while (d > Math.PI) d -= 2*Math.PI; w
 export { angDiff };
 
 // ---------- Génération d'une pièce ----------
-export function difficulty(tier) { return {guards: Math.min(4, 1 + Math.floor(tier/4)), cams: Math.min(5, Math.max(0, Math.floor((tier - 1)/2))), dogs: tier < 4 ? 0 : tier < 10 ? 1 : 2, safes: tier < 2 ? 0 : tier < 9 ? 1 : 2, loot: Math.min(11, 6 + Math.floor(tier/3)), walls: tier >= 5 ? (tier >= 14 ? 2 : 1) : 0, furn: 8 + Math.min(6, Math.floor(tier/3))}; }
+export function difficulty(tier) { return {guards: Math.min(6, 2 + Math.floor(tier/3)), cams: Math.min(6, 1 + Math.floor(tier/2)), dogs: Math.min(3, 1 + Math.floor(tier/7)), safes: Math.min(3, 1 + Math.floor(tier/8)), loot: Math.min(11, 6 + Math.floor(tier/4)), walls: tier >= 12 ? 2 : tier >= 4 ? 1 : 0, furn: 10 + Math.min(2, Math.floor(tier/6)) - (tier >= 12 ? 2 : 0)}; }
 export function generateRoom(tier, seed) {
-  for (let attempt = 0; attempt < 60; attempt++) { const r = tryRoom(tier, rngFor(seed + attempt*977)); if (r) { r.seed = seed; return r; } }
+  for (let attempt = 0; attempt < 250; attempt++) { const r = tryRoom(tier, rngFor(seed + attempt*977)); if (r) { r.seed = seed; return r; } }
   throw Error('génération impossible');
 }
 function tryRoom(tier, rng) {
@@ -66,13 +79,14 @@ function tryRoom(tier, rng) {
   const free = (x, y, w, h) => { for (let j = y - 1; j <= y + h; j++) for (let i = x - 1; i <= x + w; i++) { if (i < 0 || j < 0 || i >= GW || j >= GH) continue; const tp = tiles[j][i]; if (tp !== T.FLOOR && !(i < x || i >= x + w || j < y || j >= y + h)) return false; if ((i >= x && i < x + w && j >= y && j < y + h) && tp !== T.FLOOR) return false; } return true; };
   const bag = theme.furn.flatMap(f => Array(f[3]).fill(f));
   for (let k = 0, placed = 0; k < 80 && placed < D.furn; k++) {
-    const f = pick(bag), rot = f[1] !== f[2] && rng() < .5, w = rot ? f[2] : f[1], h = rot ? f[1] : f[2], x = 1 + Math.floor(rng()*(GW - 1 - w)), y = 1 + Math.floor(rng()*(GH - 1 - h));
+    const f = pick(bag), rot = f[1] !== f[2] && rng() < .5, w = rot ? f[2] : f[1], h = rot ? f[1] : f[2]; let x = 1 + Math.floor(rng()*(GW - 1 - w)), y = 1 + Math.floor(rng()*(GH - 1 - h));
+    if (f[4]) { const side = Math.floor(rng()*3); if (side === 0) y = 1; else if (side === 1) x = 1; else x = GW - 1 - w; }
     if (Math.abs(x + w/2 - (dx + .5)) < 3 && y + h >= GH - 3) continue; // dégager l'entrée
     let ok = true; for (let j = y; j < y + h && ok; j++) for (let i = x; i < x + w; i++) if (tiles[j][i] !== T.FLOOR) ok = false; if (!ok) continue;
     // marge d'au moins 1 case libre autour (couloirs)
     for (let j = y - 1; j <= y + h && ok; j++) for (let i = x - 1; i <= x + w; i++) { if (i < 1 || j < 1 || i >= GW-1 || j >= GH-1) continue; if (i >= x && i < x + w && j >= y && j < y + h) continue; if (tiles[j][i] !== T.FLOOR && tiles[j][i] !== T.WALL) ok = false; }
     if (!ok) continue;
-    const tall = FURN[f[0]].tall; for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) tiles[j][i] = tall ? T.TALL : T.LOW;
+    const tall = !!FURN[f[0]].tall; for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) tiles[j][i] = tall ? T.TALL : T.LOW;
     room.furniture.push({kind:f[0], x, y, w, h}); placed++;
   }
   // zone atteignable
@@ -81,26 +95,26 @@ function tryRoom(tier, rng) {
   if (reach.length < totalFree*0.97 || reach.length < 90) return null;
   for (let y = 1; y < GH-1; y++) for (let x = 1; x < GW-1; x++) if (tiles[y][x] === T.FLOOR && !prev.has(y*GW + x)) return null;
   const far = (c, minD) => Math.hypot(c.x - sx, c.y - sy) >= minD, used = [];
-  const takeTile = (minD, pred = () => true, tries = 200) => { for (let i = 0; i < tries; i++) { const c = reach[Math.floor(rng()*reach.length)]; if (tiles[c.y][c.x] !== T.FLOOR || !far(c, minD) || used.some(u => Math.hypot(u.x - c.x, u.y - c.y) < 2) || !pred(c)) continue; used.push(c); return c; } return null; };
+  const takeTile = (minD, pred = () => true, tries = 300, mark = true) => { for (let i = 0; i < tries; i++) { const c = reach[Math.floor(rng()*reach.length)]; if (tiles[c.y][c.x] !== T.FLOOR || !far(c, minD) || (mark && used.some(u => Math.hypot(u.x - c.x, u.y - c.y) < 2)) || !pred(c)) continue; if (mark) used.push(c); return c; } return null; };
   const nearBlock = c => [[1,0],[-1,0],[0,1],[0,-1]].some(([a, b]) => { const tp = tiles[c.y + b]?.[c.x + a]; return tp === T.LOW || tp === T.TALL || tp === T.WALL; });
   // coffres (dans le décor, contre un mur)
-  for (let i = 0; i < D.safes; i++) { const c = takeTile(5, c2 => [[1,0],[-1,0],[0,1],[0,-1]].some(([a, b]) => tiles[c2.y + b]?.[c2.x + a] === T.WALL) && c2.y > 1 && c2.y < GH-2); if (!c) return null;
+  for (let i = 0; i < D.safes; i++) { const c = takeTile(5, c2 => [[1,0],[-1,0],[0,1],[0,-1]].some(([a, b]) => tiles[c2.y + b]?.[c2.x + a] === T.WALL) && c2.y < GH-2); if (!c) return null;
     tiles[c.y][c.x] = T.LOW; room.furniture.push({kind:'safe', x:c.x, y:c.y, w:1, h:1}); const code = [0,0,0].map(() => Math.floor(rng()*10)); room.safes.push({x:c.x, y:c.y, code, opened:false, note:rng() < .85, id:i});
     // vérifier que le coffre reste accessible
     if (!bfs(room, sx, sy).prev.has((c.y + 1)*GW + c.x) && ![[1,0],[-1,0],[0,1],[0,-1]].some(([a, b]) => bfs(room, sx, sy).prev.has((c.y + b)*GW + c.x + a))) return null; }
   for (const s of room.safes) if (s.note) { const c = takeTile(3); if (!c) return null; room.notes.push({x:(c.x + .5)*TILE, y:(c.y + .5)*TILE, safe:s.id, taken:false}); }
   // butin
-  const mult = 1 + 0.06*(tier - 1), bigChance = Math.min(.5, .12 + tier*.02);
+  const mult = 1 + 0.07*(tier - 1), bigChance = Math.min(.5, .12 + tier*.02);
   for (let i = 0; i < D.loot; i++) { const c = takeTile(4, c2 => nearBlock(c2) || rng() < .5); if (!c) return null; let id = pick(theme.loot);
     for (let t = 0; t < 4; t++) { const sz = LOOT[id].size; if (sz === 'l' && rng() > bigChance) id = pick(theme.loot); else break; }
     const def = LOOT[id]; room.loot.push({x:(c.x + .5)*TILE, y:(c.y + .5)*TILE, id, value:Math.round((def.v[0] + rng()*(def.v[1] - def.v[0]))*mult/5)*5, taken:false}); }
   // gardes
-  for (let i = 0; i < D.guards; i++) { const a = takeTile(7); if (!a) return null; const wps = [a]; for (let k = 0; k < 2 + Math.floor(rng()*2); k++) { const b = takeTile(4); if (b) wps.push(b); }
+  for (let i = 0; i < D.guards; i++) { const a = takeTile(i < 3 ? 7 : 5, () => true, 300, false); if (!a) return null; const wps = [a]; for (let k = 0; k < 2 + Math.floor(rng()*2); k++) { const b = takeTile(3, () => true, 300, false); if (b) wps.push(b); }
     room.guards.push({wps:wps.map(c => [c.x, c.y]), x:(a.x + .5)*TILE, y:(a.y + .5)*TILE}); }
-  for (let i = 0; i < D.dogs; i++) { const a = takeTile(7); if (!a) return null; const b = takeTile(5); room.dogs.push({x:(a.x + .5)*TILE, y:(a.y + .5)*TILE, sleeping:rng() < .6, wps:[[a.x, a.y], ...(b ? [[b.x, b.y]] : [])]}); }
+  for (let i = 0; i < D.dogs; i++) { const a = takeTile(7, () => true, 300, false); if (!a) return null; const b = takeTile(5, () => true, 300, false); room.dogs.push({x:(a.x + .5)*TILE, y:(a.y + .5)*TILE, sleeping:rng() < .6, wps:[[a.x, a.y], ...(b ? [[b.x, b.y]] : [])]}); }
   // caméras : posées contre un mur, orientées vers l'intérieur
   const camSpots = []; for (const c of reach) { if (tiles[c.y][c.x] !== T.FLOOR || !far(c, 6)) continue; for (const [a, b, ang] of [[0,-1,Math.PI/2],[-1,0,0],[1,0,Math.PI],[0,1,-Math.PI/2]]) if (tiles[c.y + b]?.[c.x + a] === T.WALL) camSpots.push({x:c.x, y:c.y, base:ang}); }
-  for (let i = 0; i < D.cams && camSpots.length; i++) { const s = camSpots.splice(Math.floor(rng()*camSpots.length), 1)[0]; room.cams.push({x:(s.x + .5)*TILE + Math.cos(s.base + Math.PI)*14, y:(s.y + .5)*TILE + Math.sin(s.base + Math.PI)*14, base:s.base, sweep:.9 + rng()*.4, speed:.5 + rng()*.35, phase:rng()*6.28, range:200, half:.42}); }
+  for (let i = 0; i < D.cams && camSpots.length; i++) { const s = camSpots.splice(Math.floor(rng()*camSpots.length), 1)[0]; room.cams.push({x:(s.x + .5)*TILE + Math.cos(s.base + Math.PI)*14, y:(s.y + .5)*TILE + Math.sin(s.base + Math.PI)*14, base:s.base, sweep:.9 + rng()*.4, speed:.5 + rng()*.35, phase:rng()*6.28, range:225, half:.5}); }
   // vérification finale : tout le sol libre reste atteignable (les coffres n'ont rien isolé)
   const fin = bfs(room, sx, sy).prev; for (let y = 1; y < GH-1; y++) for (let x = 1; x < GW-1; x++) if (tiles[y][x] === T.FLOOR && !fin.has(y*GW + x)) return null;
   return room;
@@ -108,21 +122,21 @@ function tryRoom(tier, rng) {
 
 // ---------- Améliorations & style ----------
 export const UPGRADES = [
-  {id:'speed', nom:'Chaussons de sport', icone:'👟', desc:'+7 % de vitesse par niveau', max:5, base:200},
-  {id:'quiet', nom:'Semelles silencieuses', icone:'🤫', desc:'−14 % de bruit par niveau', max:5, base:250},
-  {id:'grab', nom:'Doigts de fée', icone:'🧤', desc:'Vol 10 % plus rapide par niveau', max:5, base:150},
-  {id:'bag', nom:'Grand sac', icone:'🎒', desc:'+1 place dans le sac par niveau', max:4, base:300},
-  {id:'emp', nom:'Brouilleur de caméras', icone:'📡', desc:'1 charge par niveau : coupe les caméras 8 s', max:3, base:600},
+  {id:'speed', nom:'Chaussons de sport', icone:'👟', desc:'+7 % de vitesse par niveau', max:5, base:900},
+  {id:'quiet', nom:'Semelles silencieuses', icone:'🤫', desc:'−14 % de bruit par niveau', max:5, base:1100},
+  {id:'grab', nom:'Doigts de fée', icone:'🧤', desc:'Vol 10 % plus rapide par niveau', max:5, base:700},
+  {id:'bag', nom:'Grand sac', icone:'🎒', desc:'+1 place dans le sac par niveau', max:4, base:1400},
+  {id:'emp', nom:'Brouilleur de caméras', icone:'📡', desc:'1 charge par niveau : coupe les caméras 8 s', max:3, base:2800},
 ];
-export const upCost = (u, lvl) => Math.round(u.base*Math.pow(1.9, lvl)/10)*10;
+export const upCost = (u, lvl) => Math.round(u.base*Math.pow(2.1, lvl)/10)*10;
 export const statsOf = up => ({speed:1 + .07*(up.speed||0), noise:1 - .14*(up.quiet||0), grab:1 - .1*(up.grab||0), cap:5 + (up.bag||0), emp:up.emp||0});
 export const CATS = [{id:'tenue', nom:'Tenue'}, {id:'gants', nom:'Gants'}, {id:'masque', nom:'Masque'}];
 export const SKINS = [
-  {id:'t_noir', cat:'tenue', nom:'Tout noir', prix:0, c:'#262633'}, {id:'t_raye', cat:'tenue', nom:'Rayé', prix:120, c:'stripe'}, {id:'t_rouge', cat:'tenue', nom:'Rouge ninja', prix:200, c:'#d8333b'},
-  {id:'t_bleu', cat:'tenue', nom:'Bleu nuit', prix:200, c:'#2f4fd8'}, {id:'t_vert', cat:'tenue', nom:'Vert camouflage', prix:350, c:'#3a8a4a'}, {id:'t_rose', cat:'tenue', nom:'Rose bonbon', prix:500, c:'#ff5fa8'}, {id:'t_or', cat:'tenue', nom:'Doré', prix:2500, c:'#f2b72a'}, {id:'t_arc', cat:'tenue', nom:'Arc-en-ciel', prix:4000, c:'rainbow'},
-  {id:'g_noir', cat:'gants', nom:'Noirs', prix:0, c:'#111'}, {id:'g_rouge', cat:'gants', nom:'Rouges', prix:80, c:'#e23a3a'}, {id:'g_vert', cat:'gants', nom:'Verts', prix:80, c:'#39c46a'}, {id:'g_jaune', cat:'gants', nom:'Jaunes', prix:120, c:'#ffd23a'},
-  {id:'g_or', cat:'gants', nom:'Dorés', prix:900, c:'#f2b72a'}, {id:'g_arc', cat:'gants', nom:'Arc-en-ciel', prix:2000, c:'rainbow'},
-  {id:'m_none', cat:'masque', nom:'Aucun', prix:0}, {id:'m_domino', cat:'masque', nom:'Domino', prix:100}, {id:'m_cagoule', cat:'masque', nom:'Cagoule', prix:150}, {id:'m_loup', cat:'masque', nom:'Loup', prix:300}, {id:'m_clown', cat:'masque', nom:'Clown', prix:450},
+  {id:'t_noir', cat:'tenue', nom:'Tout noir', prix:0, c:'#262633'}, {id:'t_raye', cat:'tenue', nom:'Rayé', prix:360, c:'stripe'}, {id:'t_rouge', cat:'tenue', nom:'Rouge ninja', prix:600, c:'#d8333b'},
+  {id:'t_bleu', cat:'tenue', nom:'Bleu nuit', prix:600, c:'#2f4fd8'}, {id:'t_vert', cat:'tenue', nom:'Vert camouflage', prix:1000, c:'#3a8a4a'}, {id:'t_rose', cat:'tenue', nom:'Rose bonbon', prix:1500, c:'#ff5fa8'}, {id:'t_or', cat:'tenue', nom:'Doré', prix:7500, c:'#f2b72a'}, {id:'t_arc', cat:'tenue', nom:'Arc-en-ciel', prix:12000, c:'rainbow'},
+  {id:'g_noir', cat:'gants', nom:'Noirs', prix:0, c:'#111'}, {id:'g_rouge', cat:'gants', nom:'Rouges', prix:240, c:'#e23a3a'}, {id:'g_vert', cat:'gants', nom:'Verts', prix:240, c:'#39c46a'}, {id:'g_jaune', cat:'gants', nom:'Jaunes', prix:360, c:'#ffd23a'},
+  {id:'g_or', cat:'gants', nom:'Dorés', prix:2700, c:'#f2b72a'}, {id:'g_arc', cat:'gants', nom:'Arc-en-ciel', prix:6000, c:'rainbow'},
+  {id:'m_none', cat:'masque', nom:'Aucun', prix:0}, {id:'m_domino', cat:'masque', nom:'Domino', prix:900}, {id:'m_cagoule', cat:'masque', nom:'Cagoule', prix:1350}, {id:'m_loup', cat:'masque', nom:'Loup', prix:900}, {id:'m_clown', cat:'masque', nom:'Clown', prix:1350},
 ];
 export const SKIN_BY = Object.fromEntries(SKINS.map(s => [s.id, s]));
 export const DEFAULT_EQ = {tenue:'t_noir', gants:'g_noir', masque:'m_none'};
@@ -146,7 +160,7 @@ export class Sim {
   constructor(room, up) {
     this.room = room; this.st = statsOf(up); this.t = 0;
     this.p = {x:room.start.x, y:room.start.y, ang:-Math.PI/2, sneaking:false, moving:false, walk:0};
-    this.bag = []; this.codes = {}; this.events = []; this.noises = []; this.noiseT = 0; this.alarm = {on:false, t:30}; this.empT = 0; this.empLeft = this.st.emp; this.spotted = false;
+    this.bag = []; this.codes = {}; this.events = []; this.noises = []; this.noiseT = 0; this.alarm = {on:false, t:20}; this.empT = 0; this.empLeft = this.st.emp; this.spotted = false;
     this.grab = {target:null, prog:0}; this.over = null; this.msg = ''; this.msgT = 0;
     this.guards = room.guards.map(g => this.mkAgent(g, 'guard', room.tier)); this.dogs = room.dogs.map(g => this.mkAgent(g, 'dog', room.tier));
     this.cams = room.cams.map(c => ({...c, ang:c.base, susp:0}));
@@ -155,7 +169,7 @@ export class Sim {
   mkAgent(g, kind, tier = 1) {
     const dog = kind === 'dog', k = Math.min(1, (tier - 1)/12);
     return {kind, x:g.x, y:g.y, ang:0, wps:g.wps, wi:0, path:[], state:g.sleeping ? 'sleep' : 'patrol', susp:0, look:0, wait:0, target:null, lastSeen:null, lostT:0, replan:0, wake:false,
-      sp:dog ? 80 : 62, chaseSp:dog ? 118 : 100, range:dog ? 110 + 20*k : 140 + 50*k, half:dog ? .8 + .1*k : .48 + .12*k, hear:dog ? 1.3 + .3*k : .8 + .2*k, react:(dog ? .5 : .55) + .45*k};
+      sp:dog ? 88 : 70, chaseSp:dog ? 142 : 126, range:dog ? 150 + 30*k : 195 + 35*k, half:dog ? .9 + .1*k : .62 + .12*k, hear:dog ? 1.6 + .3*k : 1.05 + .2*k, react:(dog ? 1.0 : 1.0) + .6*k, vang:0, ph:Math.random()*6.28};
   }
   say(m) { this.msg = m; this.msgT = 2.2; }
   noise(x, y, r) { r *= this.st.noise; if (r < 8) return; this.noises.push({x, y, r, t:0}); for (const a of [...this.guards, ...this.dogs]) this.hear(a, x, y, r); }
@@ -164,7 +178,7 @@ export class Sim {
     if (a.state === 'chase') return; if (a.state === 'sleep') { a.state = 'investigate'; a.wake = true; }
     else if (a.state !== 'alert') a.state = 'investigate'; a.target = [x, y]; a.path = null; a.wait = 0; a.susp = Math.max(a.susp, .25);
   }
-  triggerAlarm(x, y) { if (!this.alarm.on) { this.alarm.on = true; this.alarm.t = 30; this.events.push('alarm'); this.say('ALARME ! La police arrive…'); } this.spotted = true;
+  triggerAlarm(x, y) { if (!this.alarm.on) { this.alarm.on = true; this.alarm.t = 20; this.events.push('alarm'); this.say('ALARME ! La police arrive…'); } this.spotted = true;
     for (const a of [...this.guards, ...this.dogs]) if (a.state !== 'chase') { a.state = 'investigate'; a.target = [x, y]; a.path = null; a.wake = true; } }
   nearest(list, r) { let best = null, bd = r; for (const o of list) { if (o.taken) continue; const d = Math.hypot(o.x - this.p.x, o.y - this.p.y); if (d < bd) { bd = d; best = o; } } return best; }
   interactables() { // renvoie l'objet d'interaction le plus proche
@@ -190,7 +204,7 @@ export class Sim {
     const mag = Math.min(1, Math.hypot(inp.mx, inp.my)); p.moving = mag > .08; p.sneaking = !!inp.sneak || (mag > .08 && mag < .55);
     if (p.moving) { const load = this.slotsUsed()/this.st.cap*.18, sp = 128*this.st.speed*(1 - load)*(p.sneaking ? .5 : 1), nx = inp.mx/Math.max(mag, 1e-6), ny = inp.my/Math.max(mag, 1e-6);
       this.moveBy(nx*sp*dt, 0); this.moveBy(0, ny*sp*dt); p.ang = Math.atan2(ny, nx); p.walk += dt*(p.sneaking ? 5 : 9);
-      this.noiseT -= dt; if (this.noiseT <= 0) { this.noiseT = .38; this.noise(p.x, p.y, p.sneaking ? 34 : 135); } }
+      this.noiseT -= dt; if (this.noiseT <= 0) { this.noiseT = .38; this.noise(p.x, p.y, p.sneaking ? 38 : 165); } }
     // --- interaction (maintenir) ---
     const it = this.interactables(); this.prompt = it; 
     if (inp.act && it) {
@@ -209,7 +223,7 @@ export class Sim {
     for (const c of this.cams) {
       c.ang = c.base + Math.sin(this.t*c.speed + c.phase)*c.sweep; const off = this.empT > 0;
       const sees = !off && this.t > 3 && this.canSee(c.x, c.y, c.ang, c.range, c.half);
-      if (sees) { c.susp = Math.min(1, c.susp + dt*1.3); if (c.susp >= 1) this.triggerAlarm(p.x, p.y); } else c.susp = Math.max(0, c.susp - dt*.7);
+      if (sees) { c.susp = Math.min(1, c.susp + dt*1.8); if (c.susp >= 1) this.triggerAlarm(p.x, p.y); } else c.susp = Math.max(0, c.susp - dt*.7);
     }
     // --- agents ---
     for (const a of [...this.guards, ...this.dogs]) this.stepAgent(a, dt);
@@ -226,9 +240,10 @@ export class Sim {
   }
   stepAgent(a, dt) {
     const p = this.p, room = this.room, tx = Math.floor(a.x/TILE), ty = Math.floor(a.y/TILE);
-    const sees = a.state !== 'sleep' && this.t > 3 && this.canSee(a.x, a.y, a.ang, a.range, a.half), d = Math.hypot(p.x - a.x, p.y - a.y);
+    a.vang = a.ang + (a.state === 'patrol' ? Math.sin(this.t*1.3 + a.ph)*.5 : 0);
+    const sees = a.state !== 'sleep' && this.t > 3 && this.canSee(a.x, a.y, a.vang, a.range, a.half), d = Math.hypot(p.x - a.x, p.y - a.y);
     if (a.state === 'sleep') { return; }
-    if (sees) { if (!this.spotted && a.susp > .5) {} a.susp = Math.min(1, a.susp + dt*a.react/(.8 + d/190)); a.lastSeen = [p.x, p.y]; a.lostT = 0; } else { a.susp = Math.max(0, a.susp - dt*(a.state === 'chase' ? .05 : .35)); if (a.state === 'chase') a.lostT += dt; }
+    if (sees) { if (!this.spotted && a.susp > .5) {} a.susp = Math.min(1, a.susp + dt*a.react/(.7 + d/230)); a.lastSeen = [p.x, p.y]; a.lostT = 0; } else { a.susp = Math.max(0, a.susp - dt*(a.state === 'chase' ? .05 : .35)); if (a.state === 'chase') a.lostT += dt; }
     if (a.susp >= 1 && a.state !== 'chase') { a.state = 'chase'; a.path = null; if (!this.alarm.on || true) this.triggerAlarm(p.x, p.y); a.state = 'chase'; }
     else if (a.susp >= .35 && a.state === 'patrol') { a.state = 'alert'; a.wait = 1.2; }
     const turn = (to, rate = 5*dt) => { const df = angDiff(to, a.ang); a.ang += Math.max(-rate, Math.min(rate, df)); };
