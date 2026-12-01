@@ -85,3 +85,30 @@ export class Sim {
     if (!this.over && this.rocks.length === 0) { this.waveT -= dt; if (this.waveT <= 0) { this.waveT = 2; this.startWave(); } }
   }
 }
+
+// ===== HANGAR : couleurs et traînées (difficiles à obtenir) =====
+export const SHOP_KEY = 'asteroides-hangar-v1';
+export const COLORS = [
+  { id: 'c_blanc', nom: 'Classique', c: '#ffffff', prix: 0 },
+  { id: 'c_cyan', nom: 'Cyan fluo', c: '#19f6ff', prix: 400 },
+  { id: 'c_vert', nom: 'Vert fluo', c: '#3dff5a', prix: 700 },
+  { id: 'c_rose', nom: 'Rose fluo', c: '#ff3df0', prix: 1100 },
+  { id: 'c_orange', nom: 'Orange fluo', c: '#ff8a1a', prix: 1800 },
+  { id: 'c_violet', nom: 'Violet laser', c: '#a259ff', prix: 3000 },
+  { id: 'c_or', nom: 'Or brillant', c: '#ffd21f', prix: 6000 },
+  { id: 'c_arc', nom: 'Arc-en-ciel', c: 'rainbow', prix: 12000 },
+];
+export const TRAILS = [
+  { id: 't_none', nom: 'Aucune', prix: 0 },
+  { id: 't_spark', nom: 'Étincelles', prix: 2000 },
+  { id: 't_flame', nom: 'Flamme', prix: 4500 },
+  { id: 't_comet', nom: 'Comète', prix: 8000 },
+  { id: 't_star', nom: 'Poussière d’étoiles', prix: 12000 },
+  { id: 't_rainbow', nom: 'Traînée arc-en-ciel', prix: 20000 },
+];
+export const ITEM_BY = Object.fromEntries([...COLORS, ...TRAILS].map(i => [i.id, i]));
+export const creditsFor = (score, wave) => Math.round(score/40 + wave*15);
+export const shopInitial = () => ({ credits: 0, owned: ['c_blanc', 't_none'], color: 'c_blanc', trail: 't_none' });
+export function shopNormalize(s) { const b = shopInitial(); if (!s || typeof s !== 'object') return b; const o = { credits: Math.max(0, Math.floor(+s.credits || 0)), owned: [...new Set([...b.owned, ...(Array.isArray(s.owned) ? s.owned.filter(i => ITEM_BY[i]) : [])])], color: 'c_blanc', trail: 't_none' }; if (o.owned.includes(s.color) && COLORS.some(c => c.id === s.color)) o.color = s.color; if (o.owned.includes(s.trail) && TRAILS.some(c => c.id === s.trail)) o.trail = s.trail; return o; }
+export function shopBuy(s, id) { const it = ITEM_BY[id]; if (!it) throw Error('Objet inconnu.'); if (s.owned.includes(id)) throw Error('Déjà acheté.'); if (s.credits < it.prix) throw Error('Pas assez de crédits.'); s.credits -= it.prix; s.owned.push(id); shopEquip(s, id); }
+export function shopEquip(s, id) { if (!s.owned.includes(id)) throw Error('Pas possédé.'); if (COLORS.some(c => c.id === id)) s.color = id; else s.trail = id; }
