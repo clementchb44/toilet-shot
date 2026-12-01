@@ -1,7 +1,11 @@
 
 import { SUPABASE_URL as URL_, SUPABASE_KEY as KEY } from './config.mjs';
 
-export const enabled = () => !!(URL_ && KEY);
+const BASE_URL = URL_
+  .replace(/\/+rest\/v1\/?$/, '')
+  .replace(/\/+$/, '');
+
+export const enabled = () => !!(BASE_URL && KEY);
 
 const H = () => ({
   apikey: KEY,
@@ -19,13 +23,10 @@ export const cleanName = n =>
 export async function submitScore(name, score, wave) {
   name = cleanName(name);
 
-  if (!enabled() || !name || !(score > 0)) {
-    console.error('Score non envoyé : configuration ou données invalides');
-    return false;
-  }
+  if (!enabled() || !name || !(score > 0)) return false;
 
   try {
-    const r = await fetch(URL_ + '/rest/v1/scores', {
+    const r = await fetch(BASE_URL + '/rest/v1/scores', {
       method: 'POST',
       headers: {
         ...H(),
@@ -39,13 +40,10 @@ export async function submitScore(name, score, wave) {
     });
 
     if (!r.ok) {
-      const body = await r.text();
-
       console.error('ERREUR SUPABASE ENVOI SCORE :', {
         status: r.status,
-        message: body
+        message: await r.text()
       });
-
       return false;
     }
 
@@ -58,7 +56,7 @@ export async function submitScore(name, score, wave) {
   }
 }
 
-// CLASSEMENT
+// ÉLIMINATION DES DOUBLONS
 export function bestPerName(rows, n = 20) {
   const seen = new Set();
   const out = [];
@@ -77,19 +75,17 @@ export function bestPerName(rows, n = 20) {
   return out;
 }
 
-// RÉCUPÉRATION DES MEILLEURS SCORES
+// CHARGEMENT DU CLASSEMENT
 export async function topScores(n = 20) {
   if (!enabled()) {
-    console.error('Supabase désactivé : URL ou KEY manquante');
     throw new Error('Configuration Supabase manquante');
   }
 
-  const url =
-    URL_ +
+  const url = BASE_URL +
     '/rest/v1/scores?select=name,score,wave&order=score.desc&limit=200';
 
   try {
-    console.log('Chargement du classement Supabase...');
+    console.log('URL Supabase utilisée :', url);
 
     const r = await fetch(url, {
       method: 'GET',
@@ -101,8 +97,7 @@ export async function topScores(n = 20) {
     if (!r.ok) {
       console.error('ERREUR SUPABASE CLASSEMENT :', {
         status: r.status,
-        message: body,
-        url
+        message: body
       });
 
       throw new Error(body);
@@ -110,7 +105,7 @@ export async function topScores(n = 20) {
 
     const rows = JSON.parse(body);
 
-    console.log('Classement récupéré :', rows);
+    console.log('Scores récupérés :', rows);
 
     return bestPerName(rows, n);
 
@@ -119,3 +114,4 @@ export async function topScores(n = 20) {
     throw error;
   }
 }
+
