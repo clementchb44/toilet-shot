@@ -1,4 +1,5 @@
 import * as G from './game.mjs?v=2';
+import * as B from './board.mjs?v=1';
 const { Sim, W, H, SAVE_KEY, POWER, COLORS, TRAILS, SHOP_KEY, ITEM_BY } = G;
 const $ = id => document.getElementById(id), cv = $('cv'), main2d = cv.getContext('2d'), S = cv.width / W; let c = main2d;
 let best = 0; try { best = +localStorage.getItem(SAVE_KEY) || 0; } catch {}
@@ -77,7 +78,7 @@ function begin() {
 }
 function showOver() {
   const s = sim.score, nb = s > best; if (nb) saveBest(s); const gain = G.creditsFor(s, sim.wave); shop.credits += gain; saveShop(); $('o-cred').textContent = `💎 +${gain} crédits (total ${shop.credits.toLocaleString('fr-FR')})`; $('m-cred').textContent = shop.credits.toLocaleString('fr-FR'); $('o-score').textContent = s.toLocaleString('fr-FR'); $('o-wave').textContent = sim.wave; $('o-rec').textContent = nb ? '🏆 NOUVEAU RECORD !' : `Record : ${best.toLocaleString('fr-FR')}`; $('m-best').textContent = best.toLocaleString('fr-FR');
-  $('over').hidden = false; $('hud').hidden = true; $('pad').hidden = true; $('pups').hidden = true;
+  $('over').hidden = false; sendScore(s, sim.wave); $('hud').hidden = true; $('pad').hidden = true; $('pups').hidden = true;
 }
 function toMenu() { running = false; paused = false; for (const id of ['over', 'paused', 'hud', 'pad', 'pups']) $(id).hidden = true; $('menu').hidden = false; $('m-best').textContent = best.toLocaleString('fr-FR'); try { screen.orientation?.unlock?.(); if (document.fullscreenElement) document.exitFullscreen(); } catch {} }
 function pause(on) { if (!running) return; releaseAll(); paused = on; $('paused').hidden = !on; if (!on) { last = performance.now(); } }
@@ -123,3 +124,13 @@ function drawPreview(pc, t) { const main = c; c = pc; c.setTransform(1, 0, 0, 1,
 function openHangar() { $('menu').hidden = true; $('hangar').hidden = false; hgTab = 'c'; renderItems(); trail.length = 0; pvOn = true; requestAnimationFrame(pvLoop); }
 function closeHangar() { pvOn = false; trail.length = 0; $('hangar').hidden = true; $('menu').hidden = false; }
 $('hangar-b').onclick = openHangar; $('hg-back').onclick = closeHangar; $('tab-c').onclick = () => { hgTab = 'c'; renderItems(); }; $('tab-t').onclick = () => { hgTab = 't'; renderItems(); };
+
+// ---- classement ----
+const getName = () => { try { return localStorage.getItem('asteroides-name') || ''; } catch { return ''; } };
+const setName = n => { try { localStorage.setItem('asteroides-name', B.cleanName(n)); } catch {} };
+async function sendScore(score, wave) { const el = $('o-sent'); el.textContent = ''; if (!B.enabled() || score <= 0) return; const n = getName(); if (!n) { el.textContent = '🏆 Choisis un pseudo dans Classement pour publier ton score'; return; } el.textContent = 'Envoi du score…'; try { el.textContent = (await B.submitScore(n, score, wave)) ? `🏆 Score publié en tant que ${n}` : 'Score non envoyé (pas de connexion ?)'; } catch { el.textContent = 'Score non envoyé (pas de connexion ?)'; } }
+async function openBoard() { $('menu').hidden = true; $('board').hidden = false; $('name').value = getName(); const ul = $('rows'); ul.innerHTML = '<li class="msg">Chargement…</li>';
+  try { const rows = await B.topScores(20), me = getName().toLowerCase(); ul.replaceChildren(...(rows.length ? rows : [{ name: '', score: -1 }]).map((r, i) => { const li = document.createElement('li'); if (r.score < 0) { li.className = 'msg'; li.textContent = 'Aucun score pour le moment : sois le premier !'; return li; } li.className = (i === 0 ? 't1 ' : '') + (r.name.toLowerCase() === me ? 'me' : ''); const rank = ['🥇', '🥈', '🥉'][i] || (i + 1) + '.'; li.innerHTML = '<i></i><span></span><b></b><small></small>'; li.children[0].textContent = rank; li.children[1].textContent = r.name; li.children[2].textContent = r.score.toLocaleString('fr-FR'); li.children[3].textContent = r.wave ? 'V' + r.wave : ''; return li; })); }
+  catch { ul.innerHTML = '<li class="msg">Classement indisponible pour l’instant.</li>'; } }
+$('board-b').hidden = !B.enabled(); $('board-b').onclick = openBoard; $('bd-back').onclick = () => { setName($('name').value); $('board').hidden = true; $('menu').hidden = false; };
+$('name').addEventListener('change', () => setName($('name').value));

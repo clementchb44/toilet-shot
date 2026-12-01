@@ -1,6 +1,24 @@
-CAMBRIO — jeu de cambrioleur en vue de dessus (indépendant des autres jeux)
+ASTEROIDES - jeu d arcade
 
-À mettre dans UN NOUVEAU dépôt GitHub (ou un nouveau dossier), avec exactement ces noms :
-  index.html, style.css, script.js, game.mjs
-Ne renomme rien ("script (1).js" ne marchera pas). Ensuite Ctrl+F5.
-La sauvegarde est dans le navigateur (localStorage).
+Fichiers (noms exacts) : index.html, style.css, script.js, game.mjs, board.mjs, config.mjs
+Ne renomme rien. Ensuite Ctrl+F5.
+
+=== ACTIVER LE CLASSEMENT (gratuit, 5 minutes) ===
+1. Va sur supabase.com, cree un compte gratuit, puis "New project" (nom au choix, mot de passe au choix, region Europe).
+2. Menu de gauche "SQL Editor" > "New query" : colle le texte ci-dessous, puis "Run" :
+
+create table scores (
+  id bigint generated always as identity primary key,
+  name text not null check (char_length(name) between 1 and 12),
+  score int not null check (score between 1 and 10000000),
+  wave int,
+  created_at timestamptz default now()
+);
+alter table scores enable row level security;
+create policy "lire" on scores for select using (true);
+create policy "ecrire" on scores for insert with check (true);
+
+3. Menu "Project Settings" > "API" : copie "Project URL" et la cle "anon public".
+4. Sur GitHub, ouvre config.mjs, colle ces 2 valeurs entre les guillemets, enregistre.
+   (La cle "anon public" est faite pour etre visible : ce n est pas un mot de passe. Ne colle JAMAIS la cle "service_role".)
+Tant que config.mjs est vide, le bouton Classement reste cache.

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#000000"><title>Astéroïdes</title><link rel="stylesheet" href="style.css?v=2"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#000000"><title>Astéroïdes</title><link rel="stylesheet" href="style.css?v=3"></head>
 <body>
 <div id="app">
  <canvas id="cv" width="1920" height="1080"></canvas>
@@ -8,12 +8,13 @@
  <div id="pups" hidden></div>
  <div id="stick" hidden><i></i></div>
  <div id="pad" hidden><button id="b-fire" class="round">FEU</button><button id="b-boost" class="round big">BOOST</button></div>
- <div id="menu" class="screen"><h1>ASTÉROÏDES</h1><p>Détruis tout, survis le plus longtemps possible.</p><p class="rec">Record : <b id="m-best">0</b></p><p class="rec">💎 <b id="m-cred">0</b> crédits</p><button id="start" class="btn">JOUER</button><button id="hangar-b" class="btn ghost">🚀 HANGAR</button>
+ <div id="menu" class="screen"><h1>ASTÉROÏDES</h1><p>Détruis tout, survis le plus longtemps possible.</p><p class="rec">Record : <b id="m-best">0</b></p><p class="rec">💎 <b id="m-cred">0</b> crédits</p><button id="start" class="btn">JOUER</button><button id="hangar-b" class="btn ghost">🚀 HANGAR</button><button id="board-b" class="btn ghost" hidden>🏆 CLASSEMENT</button>
   <ul class="help"><li>🕹️ <b>Pouce gauche</b> : glisse pour orienter le vaisseau</li><li>🚀 <b>BOOST</b> : pousse le vaisseau (il dérive !)</li><li>🔫 <b>FEU</b> : tir infini — tu peux boost + tirer en même temps</li><li>⌨️ Clavier : ← → tourner · ↑ boost · Espace tirer · P pause</li></ul></div>
- <div id="over" class="screen" hidden><h1>GAME OVER</h1><p>Score <b id="o-score">0</b> · Vague <b id="o-wave">0</b></p><p id="o-rec" class="rec"></p><p id="o-cred" class="rec"></p><button id="again" class="btn">REJOUER</button></div>
+ <div id="over" class="screen" hidden><h1>GAME OVER</h1><p>Score <b id="o-score">0</b> · Vague <b id="o-wave">0</b></p><p id="o-rec" class="rec"></p><p id="o-cred" class="rec"></p><p id="o-sent" class="rec"></p><button id="again" class="btn">REJOUER</button></div>
  <div id="hangar" class="screen" hidden><h1 class="sm">HANGAR</h1><p class="rec">💎 <b id="hg-cred">0</b> crédits</p><canvas id="pv" width="480" height="240"></canvas><div class="tabs"><button id="tab-c" class="on">Couleurs</button><button id="tab-t">Traînées</button></div><div id="items" class="items"></div><button id="hg-back" class="btn ghost">← RETOUR</button><div id="toast" hidden></div></div>
+ <div id="board" class="screen" hidden><h1 class="sm">🏆 CLASSEMENT</h1><label class="nm">Ton pseudo : <input id="name" maxlength="12" placeholder="Pseudo" autocomplete="off"></label><ol id="rows" class="rows"></ol><button id="bd-back" class="btn ghost">← RETOUR</button></div>
  <div id="paused" class="screen" hidden><h1>PAUSE</h1><button id="resume" class="btn">REPRENDRE</button><button id="quit" class="btn ghost">QUITTER</button></div>
 </div>
-<script type="module" src="script.js?v=2"></script>
+<script type="module" src="script.js?v=3"></script>
 </body>
 </html>
